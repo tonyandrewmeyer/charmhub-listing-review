@@ -403,6 +403,18 @@ def test_missing_python_requires_version(tmp_path):
     assert result.checklist_id == 'best-practice-requires-python'
 
 
+@pytest.mark.parametrize(
+    'content',
+    [b'[project\nrequires-python = ">=3.10"\n', b'[project]\nname = "\xff"\n'],
+    ids=['invalid-toml', 'invalid-utf-8'],
+)
+def test_unparseable_pyproject_fails_python_requires_version(tmp_path, content):
+    (tmp_path / 'pyproject.toml').write_bytes(content)
+    result = evaluate.python_requires_version(tmp_path)
+    assert result.passed is False
+    assert result.context['error'].startswith('failed to parse pyproject.toml: ')
+
+
 @pytest.mark.parametrize('lock_file', ['uv.lock', 'poetry.lock'])
 def test_repo_has_lock_file(tmp_path, lock_file):
     (tmp_path / 'pyproject.toml').write_text("[project]\nname = 'foo'\n")
