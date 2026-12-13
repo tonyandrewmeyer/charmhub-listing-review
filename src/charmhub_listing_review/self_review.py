@@ -162,9 +162,7 @@ def print_self_review_results(
                 # these checks failed because of it, not because of the documents.
                 doc_checks = {'contribution_guidelines', 'license_statement', 'security_doc'}
                 checks = [c for c in checks if c.name not in doc_checks]
-        # Any failure in the automated checks degrades to a warning, so that the
-        # manual part of the self-review still runs.
-        except Exception as e:  # ruff: ignore[blind-except]
+        except Exception as e:  # ruff: ignore[blind-except] # degrade to a warning
             print('\n⚠️  Warning: Could not run automated checks on repository.')
             print(
                 '   This may happen if the repository is not accessible, not a charm repository,'
@@ -243,8 +241,7 @@ def main() -> None:
     except KeyboardInterrupt:
         print('\n\n⚡ Review cancelled by user.')
         sys.exit(1)
-    # The CLI's top-level handler: report any other error without a traceback.
-    except Exception as e:  # ruff: ignore[blind-except]
+    except Exception as e:  # ruff: ignore[blind-except] # top-level handler, no traceback
         print(f'\n❌ Error during self-review: {e}')
         sys.exit(1)
 
