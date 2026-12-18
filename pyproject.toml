@@ -117,10 +117,10 @@ select = [
     # flake8-type-checking
     "TC",
     # flake8-annotations, return types only (no ANN204, so __init__ needs no -> None)
-    "missing-return-type-public-function",  # ANN201
-    "missing-return-type-private-function",  # ANN202
+    "missing-return-annotation-for-public-function",  # ANN201
+    "missing-return-annotation-for-private-function",  # ANN202
     # flake8-blind-except
-    "blind-except",  # BLE001
+    "catch-exception-or-base-exception",  # BLE001
 ]
 ignore = [
     # Move application import into a type-checking block
@@ -160,8 +160,8 @@ ignore = [
     # All documentation linting.
     "D",
     # Test function return types add noise without much value.
-    "missing-return-type-public-function",  # ANN201
-    "missing-return-type-private-function",  # ANN202
+    "missing-return-annotation-for-public-function",  # ANN201
+    "missing-return-annotation-for-private-function",  # ANN202
 ]
 
 [tool.ruff.lint.pydocstyle]
